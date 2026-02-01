@@ -1,0 +1,90 @@
+import Image from 'next/image';
+import React from 'react'
+
+interface projectType {
+  id: string;
+  clientName: string;
+  pfp?: string;
+  subtitle: string;
+  typeOfClient: string;
+  viewsGeneratd: number;
+  likes: number;
+  totalLikesType: string;
+  engagementRate?: number;
+  totalViewsType: string;
+  link: string;
+  marginTop: string;
+}
+
+const ProjectCard: React.FC<projectType> =
+  ({
+    id,
+    clientName,
+    pfp,
+    subtitle,
+    typeOfClient,
+    viewsGeneratd,
+    likes,
+    totalViewsType,
+    totalLikesType,
+    engagementRate,
+    marginTop,
+    link,
+  }) => {
+    return (
+      <div className='w-full max-w-140 h-full' style={{ marginTop: `${marginTop}px` }}>
+        <div className='w-full flex flex-col gap-1 h-full'>
+          <div className='flex flex-col p-5 bg-white rounded-lg'>
+            <div className='flex justify-between items-center'>
+              <p className='text-gray-600 font-normal text-lg'>{id}</p>
+              <p className='text-gray-500 font-medium text-md'>{typeOfClient} ————</p>
+            </div>
+
+            <div className='flex gap-5 px-2 py-6'>
+              <Image src={pfp || 'placeholder.svg'} width={48} height={48} alt='client profile pic' className='rounded-full' />
+
+              <p className='text-4xl font-medium text-gray-800'>{clientName}</p>
+            </div>
+
+            <p className='text-gray-900/60 font-medium text-lg px-2'>{subtitle}</p>
+          </div>
+
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden group bg-black">
+            <div className="absolute inset-0 z-10 bg-black/30 pointer-events-none group-hover:bg-black/0 transition-colors duration-500" />
+            <iframe
+              src={link}
+              title="YouTube video"
+              className="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+
+          <div className='flex flex-col gap-4 bg-white rounded-lg w-full p-5'>
+            <div className='flex justify-start'>
+              <p className='text-gray-500 text-md text-start w-fit'>——— Results</p>
+            </div>
+
+            <div className='flex justify-evenly items-center gap-5'>
+              <div className='flex flex-col items-start justify-center'>
+                <p className='text-3xl text-[#232825] font-medium'>+{viewsGeneratd} {totalViewsType}</p>
+                <p className='text-gray-500 text-xl w-fit text-start'>Views</p>
+              </div>
+
+              <div className='flex flex-col items-start justify-center'>
+                <p className='text-start text-3xl text-[#232825] font-medium'>+{engagementRate}%</p>
+                <p className='text-gray-500 text-xl'>Engagement rate</p>
+              </div>
+
+              <div className='flex flex-col items-start justify-center'>
+                <p className='text-3xl text-[#232825] font-medium'>+{likes}{totalLikesType}</p>
+                <p className='text-gray-500 text-xl'>Likes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+export default ProjectCard

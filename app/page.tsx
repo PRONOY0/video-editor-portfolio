@@ -1,63 +1,247 @@
-import Image from "next/image";
+import Hero from "./components/Hero";
+import HeroVideo from "./components/HeroVideo";
+import Navbar from "./components/navbar";
+import WorkNonCtaBtn from "./components/workNonCtaBtn";
+import { SiYoutubeshorts } from "react-icons/si";
+import { FaTiktok } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa6";
+import { FaYoutube } from "react-icons/fa";
+import { MdOutlineSlowMotionVideo } from "react-icons/md";
+import { IoIosChatboxes } from "react-icons/io";
+import { StatsCards } from "./components/statsCard";
+import ProjectCard from "./components/ProjectCard";
+import { Services } from "./components/services";
+import { servicesData } from "./data/data";
+import InfiniteTestimonials from "./components/InfiniteTestimonials";
+import LastBox from "./components/LastBox";
+import FAQSection from "./components/FAQSection";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex items-start justify-center bg-[#efeeea] font-sans min-h-screen">
+      <main className="flex flex-col w-full items-center justify-center">
+        <Navbar />
+
+        {/* //! CTA BUTTON */}
+        <div className="w-3/4 flex justify-center md:pr-16 lg:pr-16 mt-24 mb-6">
+          <WorkNonCtaBtn data="Available for work" bgC="#e6e4df" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* //* HERO */}
+        <div className="w-3/4 flex justify-center" id="hero">
+          <Hero />
+        </div>
+
+        {/* //! HIGHLIGHTED REELS / */}
+        <div className="w-3/4 flex justify-center mt-24 mb-12">
+          <HeroVideo />
+        </div>
+
+        {/* //* SERVICES */}
+        <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="services">
+          <div className="flex justify-between w-full">
+            {/* //! For mobile it's hidden */}
+            <p className="hidden lg:block w-[25%] text-start text-lg font-medium text-gray-600">—— Services</p>
+            <p className="hidden lg:block w-[60%] text-6xl text-start font-medium text-gray-800">What we can <br /> do for you</p>
+            <p className="hidden lg:block w-[15%] text-lg font-medium text-gray-500 text-end">(02)</p>
+
+
+            {/* //! For desktop it's hidden 1024px*/}
+            <div className="flex flex-col lg:hidden w-full">
+              <div className="flex justify-between mb-8">
+                <p className="text-md lg:w-[25%] text-start lg:text-lg font-medium text-gray-600">—— Services</p>
+                <p className="lg:w-[15%] lg:text-lg font-medium text-gray-500 text-end">(02)</p>
+              </div>
+              <p className="lg:w-[60%] text-5xl lg:text-6xl text-start font-medium text-gray-800">What we can <br /> do for you</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 grid-rows-2 w-full mt-24">
+            <div className="bg-white col-span-3 flex flex-col justify-evenly p-4 rounded-xl h-fit lg:h-auto">
+              <p className="font-medium text-lg text-gray-900/60">01</p>
+
+              <div className="w-full flex flex-col gap-10 p-5">
+                <p className="text-3xl lg:text-5xl font-normal text-gray-800">Short-form editing</p>
+
+                <p className="text-lg lg:text-2xl w-full lg:w-3/4 tracking-normal text-gray-600">
+                  High-impact edits crafted for TikTok, Reels, and Shorts. Designed to capture attention fast, boost retention, and drive real audience growth.
+                </p>
+
+                <div className="relative flex justify-end items-center w-full pt-20">
+                  <SiYoutubeshorts className="absolute z-40 w-12 text-2xl bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                  <FaInstagram className="absolute z-30 w-12 text-2xl mr-7 bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                  <FaTiktok className="absolute z-20 w-12 text-2xl mr-14 bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white col-span-3 lg:col-span-2 flex flex-col gap-10 p-4 rounded-xl h-fit lg:h-auto">
+              <p className="font-medium text-lg text-gray-900/60">02</p>
+
+              <div className="w-full flex flex-col gap-10 p-5">
+                <p className="text-3xl lg:text-5xl font-normal text-gray-800">Brand-Driven Motion Design</p>
+
+                <p className="text-lg lg:text-[22px] w-full lg:w-[85%] tracking-normal text-gray-600">
+                  Elevate your videos with custom graphics and animations that reflect your brand identity and keep your content looking pro.
+                </p>
+
+                <div className="relative flex justify-end items-center w-full pt-12">
+                  <MdOutlineSlowMotionVideo className="absolute z-40 w-12 text-2xl bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white col-span-3 lg:col-span-2 flex flex-col gap-10 p-4 rounded-xl h-fit lg:h-auto">
+              <p className="font-medium text-lg text-gray-900/60">03</p>
+
+              <div className="w-full flex flex-col gap-10 p-5">
+                <p className="text-3xl lg:text-5xl font-normal text-gray-800">Content Strategy & Guidance</p>
+
+                <p className="text-lg lg:text-[22px] w-full lg:w-[80%] tracking-normal text-gray-600">
+                  We help you plan smarter with proven strategies for hooks, pacing, and posting—so your content performs better every time.
+                </p>
+
+                <div className="relative flex justify-end items-center w-full pt-12">
+                  <IoIosChatboxes className="absolute z-40 w-12 text-2xl bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white col-span-3 lg:col-span-3 flex flex-col justify-evenly p-4 rounded-xl h-fit lg:h-auto">
+              <p className="font-medium text-lg text-gray-900/60">04</p>
+
+              <div className="w-full flex flex-col gap-10 p-5">
+                <p className="text-3xl lg:text-5xl font-normal text-gray-800">Long-form editing</p>
+
+                <p className="text-lg lg:text-2xl w-full lg:w-3/4 tracking-normal text-gray-600">
+                  Professional edits for YouTube, podcasts, and more. From pacing to polish, we make long-form content engaging from the first second to the last.
+                </p>
+
+                <div className="relative flex justify-end items-center w-full pt-20">
+                  <FaYoutube className="absolute z-40 w-12 text-2xl bg-gray-300 h-12 p-2 rounded-full border-4 border-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <StatsCards />
+
+        {/* //! PROJECTS */}
+        <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="projects">
+          <div className="flex justify-between w-full">
+            <p className="w-[25%] text-start text-lg font-medium text-gray-600">—— Projects</p>
+            <p className="w-[60%] text-6xl text-start font-medium text-gray-800">
+              Some of our <br /> best work
+            </p>
+            <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(03)</p>
+          </div>
+
+          <div className="my-24 h-full flex flex-col">
+            <div className="flex w-full justify-around">
+              <ProjectCard
+                id="01"
+                clientName="Mr Beast"
+                pfp="/mrbeast.jpg"
+                typeOfClient="Creator"
+                subtitle="Long-form YouTube editing optimized for audience retention"
+                viewsGeneratd={345}
+                totalViewsType="M"
+                engagementRate={89}
+                likes={8.1}
+                totalLikesType="M"
+                link="https://www.youtube.com/embed/0BjlBnfHcHM"
+                marginTop="0"
+              />
+
+              <ProjectCard
+                id="02"
+                clientName="Kai Cenat"
+                pfp="/kaicenat.png"
+                typeOfClient="Online Streamer"
+                subtitle="Short-form highlight edits for viral livestream moments"
+                viewsGeneratd={3.4}
+                totalViewsType="M"
+                engagementRate={55}
+                likes={144}
+                totalLikesType="K"
+                link="https://www.youtube.com/embed/LEro41lTTvI"
+                marginTop="96"
+              />
+            </div>
+
+            <div className="flex w-full justify-around">
+              <ProjectCard
+                id="03"
+                clientName="Iman Gadzhi"
+                pfp="/imangadzhi.png"
+                typeOfClient="Entrepreneurship Creator"
+                subtitle="Results-oriented editing for high-value business content"
+                viewsGeneratd={191}
+                totalViewsType="K"
+                engagementRate={61}
+                likes={7.1}
+                totalLikesType="K"
+                link="https://www.youtube.com/embed/HXgbEMBhRx0"
+                marginTop="-44"
+              />
+
+              <ProjectCard
+                id="04"
+                clientName="Warikoo"
+                pfp="/warikoo.png"
+                typeOfClient="Entrepreneur & Mentor"
+                subtitle="Clips & edits of business insights for social media"
+                viewsGeneratd={795}
+                totalViewsType="K"
+                engagementRate={42}
+                likes={16}
+                totalLikesType="K"
+                link="https://www.youtube.com/embed/FeYZBbMBgmY"
+                marginTop="52"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* //! FAQs */}
+        <div className="w-full flex flex-col justify-between mt-24 mb-12" id="faqs">
+          <FAQSection />
+        </div>
+
+        {/* //* PRICING */}
+        <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="pricing">
+          <div className="flex justify-between w-full">
+            <p className="w-[25%] text-start text-lg font-medium text-gray-600">—— Pricing</p>
+            <p className="w-[60%] text-6xl text-start font-medium text-gray-800">Choose the best <br /> package for you</p>
+            <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(04)</p>
+          </div>
+
+          <div className="mt-24">
+            <Services services={servicesData} />
+          </div>
+        </div>
+
+        {/* //! TESTIMONIALS */}
+        <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="testimonials">
+          <div className="flex justify-between w-full">
+            <p className="w-[25%] text-start text-lg font-medium text-gray-600">——
+              Testimonials</p>
+            <p className="w-[60%] text-6xl text-start font-medium text-gray-800">
+              Hear from those <br /> who trust us</p>
+            <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(07)</p>
+          </div>
+        </div>
+
+        <InfiniteTestimonials />
+
+        <div className="w-3/4 flex flex-col justify-between mt-24 mb-12">
+          <LastBox />
+        </div>
+
+        <div className="w-full bg-[#232825] flex justify-center">
+          <Footer />
         </div>
       </main>
     </div>
