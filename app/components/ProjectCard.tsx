@@ -36,17 +36,17 @@ const ProjectCard: React.FC<projectType> =
         <div className='w-full flex flex-col gap-1 h-full'>
           <div className='flex flex-col p-5 bg-white rounded-lg'>
             <div className='flex justify-between items-center'>
-              <p className='text-gray-600 font-normal text-lg'>{id}</p>
-              <p className='text-gray-500 font-medium text-md'>{typeOfClient} ————</p>
+              <p className='text-gray-600 font-normal lg:text-lg text-lg'>{id}</p>
+              <p className='text-gray-500 font-medium lg:text-lg text-sm'>{typeOfClient} ————</p>
             </div>
 
             <div className='flex gap-5 px-2 py-6'>
               <Image src={pfp || 'placeholder.svg'} width={48} height={48} alt='client profile pic' className='rounded-full' />
 
-              <p className='text-4xl font-medium text-gray-800'>{clientName}</p>
+              <p className='text-3xl lg:text-4xl font-medium text-gray-800'>{clientName}</p>
             </div>
 
-            <p className='text-gray-900/60 font-medium text-lg px-2'>{subtitle}</p>
+            <p className='text-gray-900/60 font-medium text-lg lg:px-2'>{subtitle}</p>
           </div>
 
           <div className="relative w-full aspect-video rounded-lg overflow-hidden group bg-black">
@@ -67,18 +67,18 @@ const ProjectCard: React.FC<projectType> =
 
             <div className='flex justify-evenly items-center gap-5'>
               <div className='flex flex-col items-start justify-center'>
-                <p className='text-3xl text-[#232825] font-medium'>+{viewsGeneratd} {totalViewsType}</p>
-                <p className='text-gray-500 text-xl w-fit text-start'>Views</p>
+                <p className='lg:text-3xl text-[#232825] font-medium text-lg'>+{viewsGeneratd} {totalViewsType}</p>
+                <p className='text-gray-500 lg:text-xl w-fit text-start text-base'>Views</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='text-start text-3xl text-[#232825] font-medium'>+{engagementRate}%</p>
-                <p className='text-gray-500 text-xl'>Engagement rate</p>
+                <p className='text-start lg:text-3xl text-[#232825] font-medium text-lg'>+{engagementRate}%</p>
+                <p className='text-gray-500 lg:text-xl text-base'>Engagement rate</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='text-3xl text-[#232825] font-medium'>+{likes}{totalLikesType}</p>
-                <p className='text-gray-500 text-xl'>Likes</p>
+                <p className='lg:text-3xl text-[#232825] font-medium text-lg'>+{likes}{totalLikesType}</p>
+                <p className='text-gray-500 lg:text-xl text-base'>Likes</p>
               </div>
             </div>
           </div>

@@ -24,7 +24,7 @@ export function Services({ services }: ServicesProps) {
   const darkCards = services.filter(s => s.variant === 'dark');
 
   return (
-    <div className="grid grid-cols-3 gap-6 w-full">
+    <div className="grid lg:grid-cols-3 gap-8 w-full">
       {/* Left light cards */}
       <div className="col-span-1 space-y-6">
         {lightCards[0] && <ServiceCard service={lightCards[0]} />}
@@ -68,13 +68,13 @@ function ServiceCard({ service }: { service: Service }) {
         )}
 
         {/* Title */}
-        <h3 className={`text-3xl font-semibold mb-2 ${isDark ? 'text-white' : 'text-gray-700'}`}>
+        <h3 className={`text-3xl font-semibold my-2 ${isDark ? 'text-white' : 'text-gray-700'}`}>
           {service.title}
         </h3>
 
         {/* Description */}
         {service.description && (
-          <p className={`text-xl mb-6 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+          <p className={`text-xl my-6 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
             {service.description}
           </p>
         )}

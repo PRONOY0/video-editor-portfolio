@@ -14,14 +14,14 @@ const FAQItem = ({ number, question, answer }: FAQItemProps) => {
         <div className="border-t border-white/20">
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-3/6 py-8 flex items-start mx-auto gap-8 group px-8"
+                className="lg:w-3/6 py-8 flex items-start mx-auto gap-8 group px-8"
             >
                 <span className="text-white/80 text-lg font-normal min-w-8">
                     {number}
                 </span>
 
                 <div className="flex-col">
-                    <h3 className="text-white text-2xl font-medium pr-8 w-fit pl-10">
+                    <h3 className="text-white text-base lg:text-2xl font-medium pr-8 lg:w-fit pl-10 text-start">
                         {question}
                     </h3>
 
@@ -30,7 +30,7 @@ const FAQItem = ({ number, question, answer }: FAQItemProps) => {
     ${isOpen ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0"}`}
                     >
                         <div className="overflow-hidden">
-                            <p className="text-white/70 text-xl leading-relaxed text-start pl-10 w-full">
+                            <p className="text-white/70 lg:text-xl leading-relaxed text-start pl-10 text-[15px]">
                                 {answer}
                             </p>
                         </div>

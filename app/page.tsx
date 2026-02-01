@@ -130,16 +130,32 @@ export default function Home() {
 
         {/* //! PROJECTS */}
         <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="projects">
-          <div className="flex justify-between w-full">
-            <p className="w-[25%] text-start text-lg font-medium text-gray-600">—— Projects</p>
+          {/* //! FOR DESKTOP HEADING */}
+          <div className="lg:flex justify-between w-full hidden">
+            <p className="w-[25%] text-start text-lg font-medium text-gray-600">
+              —— Projects
+            </p>
             <p className="w-[60%] text-6xl text-start font-medium text-gray-800">
               Some of our <br /> best work
             </p>
             <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(03)</p>
           </div>
 
-          <div className="my-24 h-full flex flex-col">
-            <div className="flex w-full justify-around">
+          {/* //! FOR MOBILE HEADING */}
+          <div className="flex flex-col justify-between w-full lg:hidden">
+            <div className="flex">
+              <p className="w-full lg:w-[25%] text-start text-lg font-medium text-gray-600">
+                —— Projects
+              </p>
+              <p className="w-full lg:w-[15%] text-lg font-medium text-gray-500 text-end">(03)</p>
+            </div>
+            <p className="w-full lg:w-[60%] text-5xl lg:text-6xl text-start font-medium text-gray-800 mt-6">
+              Some of our <br /> best work
+            </p>
+          </div>
+
+          <div className="my-24 h-full flex flex-col gap-32">
+            <div className="flex flex-col lg:flex-row w-full lg:justify-around">
               <ProjectCard
                 id="01"
                 clientName="Mr Beast"
@@ -171,7 +187,7 @@ export default function Home() {
               />
             </div>
 
-            <div className="flex w-full justify-around">
+            <div className="flex flex-col lg:flex-row w-full lg:justify-around">
               <ProjectCard
                 id="03"
                 clientName="Iman Gadzhi"
@@ -212,10 +228,20 @@ export default function Home() {
 
         {/* //* PRICING */}
         <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="pricing">
-          <div className="flex justify-between w-full">
+          {/* //! For Desktop */}
+          <div className="hidden lg:flex justify-between w-full">
             <p className="w-[25%] text-start text-lg font-medium text-gray-600">—— Pricing</p>
             <p className="w-[60%] text-6xl text-start font-medium text-gray-800">Choose the best <br /> package for you</p>
             <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(04)</p>
+          </div>
+
+          {/* //! For Mobile */}
+          <div className="flex flex-col justify-between w-full lg:hidden">
+            <div className="flex justify-between">
+              <p className="lg:w-[25%] text-start text-lg font-medium text-gray-600">—— Pricing</p>
+              <p className="lg:w-[15%] text-lg font-medium text-gray-500 text-end">(04)</p>
+            </div>
+            <p className="lg:w-[60%] text-4xl lg:text-6xl text-start font-medium text-gray-800 mt-10">Choose the best <br /> package for you</p>
           </div>
 
           <div className="mt-24">
@@ -225,13 +251,29 @@ export default function Home() {
 
         {/* //! TESTIMONIALS */}
         <div className="w-3/4 flex flex-col justify-between mt-24 mb-12" id="testimonials">
-          <div className="flex justify-between w-full">
+
+          {/* //! DESKTOP */}
+          <div className="lg:flex justify-between w-full hidden">
             <p className="w-[25%] text-start text-lg font-medium text-gray-600">——
               Testimonials</p>
             <p className="w-[60%] text-6xl text-start font-medium text-gray-800">
               Hear from those <br /> who trust us</p>
             <p className="w-[15%] text-lg font-medium text-gray-500 text-end">(07)</p>
           </div>
+
+          {/* //! MOBILE */}
+          <div className="flex flex-col justify-between w-full lg:hidden">
+            <div className="flex justify-between">
+              <p className="lg:w-[25%] text-start text-lg font-medium text-gray-600">——
+                Testimonials
+              </p>
+              <p className="lg:w-[15%] text-lg font-medium text-gray-500 text-end">
+                (07)
+              </p>
+            </div>
+          </div>
+          <p className="lg:w-[60%] text-4xl lg:text-6xl text-start font-medium text-gray-800 mt-10">
+            Hear from those <br /> who trust us</p>
         </div>
 
         <InfiniteTestimonials />
@@ -240,7 +282,7 @@ export default function Home() {
           <LastBox />
         </div>
 
-        <div className="w-full bg-[#232825] flex justify-center">
+        <div className="w-full bg-[#232825] flex justify-center md:h-[80svh] lg:h-[80svh] xl:h-auto ">
           <Footer />
         </div>
       </main>

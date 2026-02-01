@@ -16,7 +16,7 @@ export default function LastBox() {
     <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 w-full">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-3xl bg-white p-8 sm:p-12 lg:p-16">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-12 xl:grid-cols-2 lg:items-center">
             {/* Left Content */}
             <div className="flex flex-col justify-center">
               <h1 className="text-4xl font-medium tracking-tight text-gray-800 sm:text-5xl lg:text-7xl text-start">
@@ -38,7 +38,7 @@ export default function LastBox() {
             </div>
 
             {/* Right Image Grid */}
-            <div className="grid grid-cols-2 gap-4 auto-rows-[200px]">
+            <div className="hidden xl:grid grid-cols-2 gap-4 auto-rows-[200px]">
               {images.map((image, index) => (
                 <div
                   key={index}
