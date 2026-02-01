@@ -43,7 +43,7 @@ const ProjectCard: React.FC<projectType> =
             <div className='flex gap-5 px-2 py-6'>
               <Image src={pfp || 'placeholder.svg'} width={48} height={48} alt='client profile pic' className='rounded-full' />
 
-              <p className='text-3xl lg:text-4xl font-medium text-gray-800'>{clientName}</p>
+              <p className='text-2xl lg:text-4xl font-medium text-gray-800'>{clientName}</p>
             </div>
 
             <p className='text-gray-900/60 font-medium text-lg lg:px-2'>{subtitle}</p>
@@ -65,19 +65,19 @@ const ProjectCard: React.FC<projectType> =
               <p className='text-gray-500 text-md text-start w-fit'>——— Results</p>
             </div>
 
-            <div className='flex justify-evenly items-center gap-5'>
+            <div className='flex flex-col lg:flex-row justify-evenly items-start gap-5 lg:items-center'>
               <div className='flex flex-col items-start justify-center'>
-                <p className='lg:text-3xl text-[#232825] font-medium text-lg'>+{viewsGeneratd} {totalViewsType}</p>
+                <p className='lg:text-3xl text-[#232825] font-medium text-xl'>+{viewsGeneratd} {totalViewsType}</p>
                 <p className='text-gray-500 lg:text-xl w-fit text-start text-base'>Views</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='text-start lg:text-3xl text-[#232825] font-medium text-lg'>+{engagementRate}%</p>
+                <p className='text-start lg:text-3xl text-[#232825] font-medium text-xl'>+{engagementRate}%</p>
                 <p className='text-gray-500 lg:text-xl text-base'>Engagement rate</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='lg:text-3xl text-[#232825] font-medium text-lg'>+{likes}{totalLikesType}</p>
+                <p className='lg:text-3xl text-[#232825] font-medium text-xl'>+{likes}{totalLikesType}</p>
                 <p className='text-gray-500 lg:text-xl text-base'>Likes</p>
               </div>
             </div>
