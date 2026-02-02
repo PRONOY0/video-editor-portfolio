@@ -1,5 +1,6 @@
 import { testimonials } from '../data/data';
 import TestimonialCard from './TestimonialCard';
+import { motion } from "framer-motion"
 
 const InfiniteTestimonials = () => {
     // Split testimonials for two rows
@@ -7,7 +8,10 @@ const InfiniteTestimonials = () => {
     const row2 = testimonials.slice(4, 8);
 
     return (
-        <div className="w-full overflow-hidden py-12">
+        <motion.div initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            viewport={{ once: true }} className="w-full overflow-hidden py-12">
             {/* Row 1 - Right to Left */}
             <div className="mb-6">
                 <div className="flex gap-6 animate-scroll-left">
@@ -22,7 +26,10 @@ const InfiniteTestimonials = () => {
             </div>
 
             {/* Row 2 - Left to Right */}
-            <div>
+            <motion.div initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                viewport={{ once: true }}>
                 <div className="flex gap-6 animate-scroll-right">
                     {[...row2, ...row2, ...row2].map((testimonial, index) => (
                         <TestimonialCard
@@ -32,8 +39,8 @@ const InfiniteTestimonials = () => {
                         />
                     ))}
                 </div>
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 };
 

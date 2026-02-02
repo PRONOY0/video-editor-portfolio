@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import React from 'react'
+import { motion } from "framer-motion"
 
 interface projectType {
   id: string;
@@ -32,7 +33,10 @@ const ProjectCard: React.FC<projectType> =
     link,
   }) => {
     return (
-      <div className='w-full max-w-140 h-full' style={{ marginTop: `${marginTop}px` }}>
+      <motion.div initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.8 }}
+        viewport={{ once: true }} className='w-full max-w-140 h-full' style={{ marginTop: `${marginTop}px` }}>
         <div className='w-full flex flex-col gap-1 h-full'>
           <div className='flex flex-col p-5 bg-white rounded-lg'>
             <div className='flex justify-between items-center'>
@@ -65,7 +69,7 @@ const ProjectCard: React.FC<projectType> =
               <p className='text-gray-500 text-md text-start w-fit'>——— Results</p>
             </div>
 
-            <div className='flex flex-col lg:flex-row justify-evenly items-start gap-5 lg:items-center'>
+            <div className='flex flex-col md:flex-row justify-evenly items-start gap-5 lg:items-center'>
               <div className='flex flex-col items-start justify-center'>
                 <p className='lg:text-3xl text-[#232825] font-medium text-xl'>+{viewsGeneratd} {totalViewsType}</p>
                 <p className='text-gray-500 lg:text-xl w-fit text-start text-base'>Views</p>
@@ -83,7 +87,7 @@ const ProjectCard: React.FC<projectType> =
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     )
   }
 

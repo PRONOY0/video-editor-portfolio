@@ -10,6 +10,7 @@ import { FaYoutube } from "react-icons/fa";
 import { FaPinterestP } from "react-icons/fa";
 import { IoEyeSharp } from "react-icons/io5";
 import { RiResetRightLine } from "react-icons/ri";
+import { motion } from 'framer-motion';
 
 
 interface ClientAvatar {
@@ -43,7 +44,11 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
         <div className="w-3/4 flex justify-center mt-24 mb-12" id='benefits'>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full max-w-6xl lg:auto-rows-max">
                 {/*//*24-Hour Turnaround Box */}
-                <div
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }}
                     className="rounded-2xl overflow-hidden h-72 bg-cover bg-center relative group p-5 col-span-2 lg:col-span-1"
                     style={{
                         backgroundImage: "url('/editing.png')",
@@ -58,10 +63,14 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                             Available
                         </h3>
                     </div>
-                </div>
+                </motion.div>
 
-                {/*//!MOBILE 500M+ Views Box */}
-                <div
+                {/*//!500M+ Views Box */}
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }}
                     ref={arrowsRef}
                     className="rounded-2xl h-72 bg-[#232825] p-8 flex flex-col items-center justify-center relative overflow-hidden lg:col-span-1 col-span-2"
                 >
@@ -86,10 +95,13 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                             </span>
                         ))}
                     </div>
-                </div>
+                </motion.div>
 
-                {/* //*MOBILE Trusted by 100+ Creators Box */}
-                <div className="rounded-2xl h-auto bg-[#232825] p-8 flex flex-col items-center justify-between overflow-hidden row-span-2 lg:col-span-1 col-span-2">
+                {/* //*Trusted by 100+ Creators Box */}
+                <motion.div initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }} className="rounded-2xl h-auto bg-[#232825] p-8 flex flex-col items-center justify-between overflow-hidden row-span-2 lg:col-span-1 col-span-2">
                     {/* Avatar Carousels - TOP */}
                     <div className="w-full mb-8 space-y-4">
                         <style>{`
@@ -221,10 +233,15 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                             From rising influencers to established brands, we&apos;ve helped over 100 content creators grow their platforms.
                         </p>
                     </div>
-                </div>
+                </motion.div>
 
                 {/* //* Perfectly Formatted Box */}
-                <div className="col-span-2 rounded-2xl h-72 bg-[#232825] p-8 flex items-center justify-between">
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }}
+                    className="col-span-2 rounded-2xl h-72 bg-[#232825] p-8 flex items-center justify-between">
                     <div className="flex-1 pr-8">
                         <h3 className="text-3xl font-medium text-white mb-4">
                             Perfectly Formatted<br />
@@ -258,10 +275,13 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                     </div>
 
 
-                </div>
+                </motion.div>
 
-                {/* //!MOBILE ROW 3, COL 1: 85% Retention Box */}
-                <div className="rounded-2xl h-72 bg-[#232825] p-8 flex flex-col items-center justify-center col-span-2 lg:col-span-1">
+                {/* //!ROW 3, COL 1: 85% Retention Box */}
+                <motion.div initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }} className="rounded-2xl h-72 bg-[#232825] p-8 flex flex-col items-center justify-center col-span-2 lg:col-span-1">
                     <div className="text-center">
                         <div className="flex justify-center mb-4 text-4xl">
                             <IoEyeSharp className='text-white text-xl' />
@@ -272,10 +292,14 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                             Retention Rate
                         </p>
                     </div>
-                </div>
+                </motion.div>
 
                 {/* //* ROW 3, COL 2-3: Unlimited Revisions Box (spans 2 cols) */}
-                <div
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }}
                     className="col-span-2 rounded-2xl h-72 bg-cover bg-center relative group overflow-hidden"
                     style={{
                         backgroundImage:
@@ -292,7 +316,7 @@ export function StatsCards({ clientAvatars = defaultClientAvatars }: StatsCardsP
                             We fine-tune your edit until it&apos;s 100% <br /> perfect—no extra fees, no hassle.
                         </p>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </div>
     );

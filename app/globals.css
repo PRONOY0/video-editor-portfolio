@@ -162,7 +162,7 @@
 
 .icon-track {
   display: grid;
-  grid-template-columns: repeat(2, 2rem); /* matches w-16 */
+  grid-template-columns: repeat(2, 4rem); /* matches w-16 */
   gap: 0.75rem;
   animation: scroll-up 10s ease-in-out infinite;
   will-change: transform;
