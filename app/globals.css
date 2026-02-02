@@ -208,3 +208,8 @@
 .animate-scroll-right:hover {
   animation-play-state: paused;
 }
+
+html,
+body {
+  height: auto;
+}
