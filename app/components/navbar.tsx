@@ -14,7 +14,7 @@ const Navbar = () => {
   return (
     <>
       {/* NAVBAR */}
-      <div className="lg:w-3/4 w-full flex justify-between items-center p-10 relative z-50">
+      <div className="xl:w-3/4 w-full flex justify-between items-center p-10 relative z-50">
         <a href="" className="text-[#232825] font-medium text-5xl">
           Editor
         </a>

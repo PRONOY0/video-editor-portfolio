@@ -71,18 +71,18 @@ const ProjectCard: React.FC<projectType> =
 
             <div className='flex flex-col md:flex-row justify-evenly items-start gap-5 lg:items-center'>
               <div className='flex flex-col items-start justify-center'>
-                <p className='lg:text-3xl text-[#232825] font-medium text-xl'>+{viewsGeneratd} {totalViewsType}</p>
-                <p className='text-gray-500 lg:text-xl w-fit text-start text-base'>Views</p>
+                <p className='lg:text-2xl xl:text-3xl text-[#232825] font-medium text-xl'>+{viewsGeneratd} {totalViewsType}</p>
+                <p className='text-gray-500 lg:text-lg w-fit text-start text-base'>Views</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='text-start lg:text-3xl text-[#232825] font-medium text-xl'>+{engagementRate}%</p>
-                <p className='text-gray-500 lg:text-xl text-base'>Engagement rate</p>
+                <p className='text-start lg:text-2xl xl:text-3xl text-[#232825] font-medium text-xl'>+{engagementRate}%</p>
+                <p className='text-gray-500 lg:text-lg text-base'>Engagement rate</p>
               </div>
 
               <div className='flex flex-col items-start justify-center'>
-                <p className='lg:text-3xl text-[#232825] font-medium text-xl'>+{likes}{totalLikesType}</p>
-                <p className='text-gray-500 lg:text-xl text-base'>Likes</p>
+                <p className='lg:text-2xl xl:text-3xl text-[#232825] font-medium text-xl'>+{likes}{totalLikesType}</p>
+                <p className='text-gray-500 lg:text-lg text-base'>Likes</p>
               </div>
             </div>
           </div>

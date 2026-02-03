@@ -25,12 +25,12 @@ export function Services({ services }: ServicesProps) {
   const darkCards = services.filter(s => s.variant === 'dark');
 
   return (
-    <div className="grid lg:grid-cols-3 gap-8 w-full">
+    <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 w-full">
       {/* Left light cards */}
       <motion.div initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        viewport={{ once: true }} className="col-span-1 space-y-6">
+        viewport={{ once: true }} className="lg:col-span-2 xl:col-span-1 space-y-6">
         {lightCards[0] && <ServiceCard service={lightCards[0]} />}
       </motion.div>
 

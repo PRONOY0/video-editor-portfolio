@@ -13,7 +13,7 @@ const FAQSection = () => {
                             —— FAQs
                         </span>
 
-                        <h2 className="text-white text-4xl md:text-5xl lg:text-7xl text-center mb-16 leading-tight tracking-tight">
+                        <h2 className="text-white text-4xl md:text-5xl lg:text-5xl xl:text-7xl text-center mb-16 leading-tight tracking-tight">
                             Answering your
                             <br />
                             questions

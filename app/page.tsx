@@ -224,7 +224,7 @@ export default function Home() {
           </div>
 
           <div className="my-24 h-full flex flex-col gap-32">
-            <div className="flex flex-col lg:flex-row w-full lg:justify-around">
+            <div className="flex flex-col lg:flex-row w-full lg:justify-around lg:gap-8">
               <ProjectCard
                 id="01"
                 clientName="Mr Beast"
@@ -256,7 +256,7 @@ export default function Home() {
               />
             </div>
 
-            <div className="flex flex-col lg:flex-row w-full lg:justify-around">
+            <div className="flex flex-col lg:flex-row w-full lg:justify-around lg:gap-8">
               <ProjectCard
                 id="03"
                 clientName="Iman Gadzhi"
